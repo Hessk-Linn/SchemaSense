@@ -1,0 +1,8 @@
+{
+  "name": "SchemaSense",
+  "description": "Industrial systems diagnostic AI that analyzes technical schematics and symptoms to identify failure points and generate troubleshooting guides.",
+  "requestFramePermissions": [
+    "android.permission.CAMERA"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
