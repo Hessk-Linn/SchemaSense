@@ -394,6 +394,7 @@ fun TabControls(
                 1.dp,
                 if (activeTab == "analyzer") CyanPrimary else Color(0xFF2E3545)
             ),
+            contentPadding = PaddingValues(horizontal = 8.dp),
             modifier = Modifier
                 .weight(1f)
                 .height(44.dp)
@@ -412,7 +413,9 @@ fun TabControls(
                     text = "DIAGNOSTICS BOARD",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
-                    fontFamily = FontFamily.Monospace
+                    fontFamily = FontFamily.Monospace,
+                    maxLines = 1,
+                    softWrap = false
                 )
             }
         }
@@ -428,6 +431,7 @@ fun TabControls(
                 1.dp,
                 if (activeTab == "history") CyanPrimary else Color(0xFF2E3545)
             ),
+            contentPadding = PaddingValues(horizontal = 8.dp),
             modifier = Modifier
                 .weight(1f)
                 .height(44.dp)
@@ -446,7 +450,9 @@ fun TabControls(
                     text = "RUN ARCHIVES",
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
-                    fontFamily = FontFamily.Monospace
+                    fontFamily = FontFamily.Monospace,
+                    maxLines = 1,
+                    softWrap = false
                 )
             }
         }

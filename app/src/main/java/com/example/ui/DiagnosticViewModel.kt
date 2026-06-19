@@ -147,12 +147,17 @@ class DiagnosticViewModel(application: Application) : AndroidViewModel(applicati
                 _uiState.value = UiState.Success(generatedReport)
                 _currentReport.value = generatedReport
                 
-                // Deduce the system type by simple string checking or fallback to General
+                // Deduce the system type from the report's "Type:" line, falling back to General
+                val typeLine = generatedReport.lineSequence()
+                    .firstOrNull { it.trim().startsWith("Type:", ignoreCase = true) }
+                    ?.substringAfter(":")
+                    ?.trim()
+                    .orEmpty()
                 val deducedType = when {
-                    generatedReport.contains("Type: Hydraulic", ignoreCase = true) || generatedReport.contains("Hydraulic", ignoreCase = true) -> "Hydraulic"
-                    generatedReport.contains("Type: Electrical", ignoreCase = true) || generatedReport.contains("Electrical", ignoreCase = true) -> "Electrical"
-                    generatedReport.contains("Type: Pneumatic", ignoreCase = true) || generatedReport.contains("Pneumatic", ignoreCase = true) -> "Pneumatic"
-                    generatedReport.contains("Type: Loop", ignoreCase = true) || generatedReport.contains("Loop", ignoreCase = true) -> "Loop"
+                    typeLine.contains("Hydraulic", ignoreCase = true) -> "Hydraulic"
+                    typeLine.contains("Pneumatic", ignoreCase = true) -> "Pneumatic"
+                    typeLine.contains("Electrical", ignoreCase = true) -> "Electrical"
+                    typeLine.contains("Loop", ignoreCase = true) || typeLine.contains("Process", ignoreCase = true) -> "Loop"
                     else -> "Industrial"
                 }
 
